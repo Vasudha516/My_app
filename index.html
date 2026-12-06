@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090914">
+<title>Vasu AI Studio</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app-shell">
+<aside class="sidebar" id="sidebar">
+  <a class="brand" href="#"><span class="brand-mark">✦</span><span>VASU <b>AI</b><small>CREATIVE STUDIO</small></span></a>
+  <div class="nav-label">WORKSPACE</div>
+  <button class="nav-item active" data-page="home"><span>⌂</span> Overview</button>
+  <button class="nav-item" data-page="photo"><span>▧</span> Photo to Video</button>
+  <button class="nav-item" data-page="text"><span>✎</span> Text to Video</button>
+  <button class="nav-item" data-page="trends"><span>✦</span> Trending Videos <i class="new">NEW</i></button>
+  <button class="nav-item" data-page="lic"><span>▣</span> LIC Business Studio</button>
+  <div class="nav-label second">CREATE</div>
+  <button class="nav-item" data-page="script"><span>☷</span> AI Script Writer</button>
+  <button class="nav-item" data-page="voice"><span>♫</span> Voice Studio</button>
+  <button class="nav-item" data-page="library"><span>▤</span> My Creations</button>
+  <div class="sidebar-bottom"><div class="plan-card"><span class="spark">✧</span><b>Free demo workspace</b><p>Connect an AI provider to generate real videos.</p><span class="plan-pill">DEMO MODE</span></div><div class="user"><div class="avatar">V</div><div><b>Vasu Studio</b><small>Personal workspace</small></div><span class="dots">•••</span></div></div>
+</aside>
+<main class="main">
+<header class="topbar"><button class="mobile-menu" id="menuBtn">☰</button><div class="crumb">Workspace <span>/</span> <b id="crumbName">Overview</b></div><div class="top-actions"><span class="status"><i></i> Demo mode</span><button class="icon-btn" title="Notifications">♧</button><div class="avatar small">V</div></div></header>
+<div class="content">
+<section class="page active" id="page-home">
+  <div class="welcome"><div><div class="eyebrow">YOUR CREATIVE SPACE</div><h1>Make something<br><em>extraordinary.</em></h1><p>Turn your ideas, photos and stories into videos with AI.</p><div class="welcome-actions"><button class="primary" data-go="photo">＋ Create a video</button><button class="secondary" data-go="lic">Explore LIC Studio ↗</button></div></div><div class="hero-art"><div class="orb orb1"></div><div class="orb orb2"></div><div class="hero-card"><div class="play">▶</div><span>YOUR NEXT STORY</span><b>Starts here.</b><small>AI VIDEO CREATION</small></div></div></div>
+  <div class="section-head"><div><h2>What would you like to create?</h2><p>Choose a studio to get started.</p></div></div>
+  <div class="tool-grid">
+    <button class="tool-card" data-go="photo"><span class="tool-icon purple">▧</span><b>Photo to Video</b><p>Bring a still photo to life with motion.</p><span class="card-arrow">↗</span></button>
+    <button class="tool-card" data-go="text"><span class="tool-icon blue">✎</span><b>Text to Video</b><p>Turn a written idea into a video concept.</p><span class="card-arrow">↗</span></button>
+    <button class="tool-card" data-go="trends"><span class="tool-icon pink">✦</span><b>Trending Videos</b><p>Explore styles for reels and short videos.</p><span class="card-arrow">↗</span></button>
+    <button class="tool-card featured" data-go="lic"><span class="tool-icon gold">▣</span><b>LIC Business Studio</b><p>Create scripts and storyboards for insurance education.</p><span class="card-arrow">↗</span></button>
+  </div>
+  <div class="notice"><span>✧</span><div><b>Start free, connect AI when you're ready</b><p>This starter runs in demo mode. Real video generation requires a connected video model/API and may have usage costs.</p></div></div>
+</section>
+<section class="page" id="page-photo">
+ <div class="page-title"><div class="eyebrow">PERSONAL CREATION</div><h1>Photo to <em>Video</em></h1><p>Upload a photo, choose a visual direction and prepare your video prompt.</p></div>
+ <div class="builder-grid"><div class="panel"><h3>01 · Upload your photo</h3><label class="upload" for="photoInput" id="dropZone"><input type="file" id="photoInput" accept="image/png,image/jpeg,image/webp"><span class="upload-symbol">⇧</span><b>Choose an image to upload</b><small>JPG, PNG or WEBP · up to 10 MB</small><img id="photoPreview" alt="Uploaded preview"></label><div class="field"><label>What should happen in the video?</label><textarea id="photoPrompt" placeholder="Example: A gentle cinematic camera movement, soft sunlight and natural hair movement..."></textarea></div></div>
+ <div class="panel"><h3>02 · Choose a style</h3><div class="style-list"><button class="style selected" data-style="Cinematic portrait"><span>🎞️</span><div><b>Cinematic</b><small>Film-like camera movement</small></div><i>✓</i></button><button class="style" data-style="Dreamy fantasy"><span>✨</span><div><b>Dreamy fantasy</b><small>Magical atmosphere and glow</small></div><i>✓</i></button><button class="style" data-style="Festive celebration"><span>🎉</span><div><b>Festive</b><small>Colourful celebration mood</small></div><i>✓</i></button><button class="style" data-style="Social reel"><span>📱</span><div><b>Social reel</b><small>Vertical short-form video</small></div><i>✓</i></button></div><div class="field"><label>Aspect ratio</label><select id="ratio"><option>9:16 · Reels / Shorts</option><option>16:9 · Landscape</option><option>1:1 · Square</option></select></div><button class="primary full" id="photoGenerate">Prepare video prompt →</button></div></div><div class="result panel hidden" id="photoResult"><h3>Prompt preview</h3><p id="photoResultText"></p><span class="demo-label">DEMO · No video has been generated</span></div>
+</section>
+<section class="page" id="page-text">
+ <div class="page-title"><div class="eyebrow">IDEA TO STORY</div><h1>Text to <em>Video</em></h1><p>Describe the video you imagine. We'll shape it into a production prompt.</p></div>
+ <div class="panel narrow"><div class="field"><label>Describe your video</label><textarea id="textIdea" class="big-area" placeholder="A cinematic sunrise over a peaceful village, warm golden light..."></textarea></div><div class="two-fields"><div class="field"><label>Video style</label><select id="textStyle"><option>Cinematic</option><option>Documentary</option><option>Commercial</option><option>Animation</option></select></div><div class="field"><label>Language</label><select id="textLang"><option>English</option><option>Telugu</option><option>Telugu + English</option></select></div></div><button class="primary" id="textGenerate">Create video prompt →</button><div class="result hidden" id="textResult"></div></div>
+</section>
+<section class="page" id="page-trends">
+ <div class="page-title"><div class="eyebrow">STYLE DISCOVERY</div><h1>Explore <em>styles</em></h1><p>Choose a creative direction for your next short video.</p></div>
+ <div class="trend-grid">
+  <button class="trend-card" data-trend="Cinematic portrait transformation"><div class="trend-art art1">✧</div><b>Cinematic portrait</b><small>Film-inspired movement</small></button>
+  <button class="trend-card" data-trend="Dreamy fantasy glow"><div class="trend-art art2">☾</div><b>Dreamy fantasy</b><small>Soft magical atmosphere</small></button>
+  <button class="trend-card" data-trend="Festive celebration"><div class="trend-art art3">✺</div><b>Festive moments</b><small>Bright celebration visuals</small></button>
+  <button class="trend-card" data-trend="Travel film montage"><div class="trend-art art4">⌁</div><b>Travel film</b><small>Adventure-inspired scenes</small></button>
+  <button class="trend-card" data-trend="Product commercial"><div class="trend-art art5">◇</div><b>Product commercial</b><small>Clean brand storytelling</small></button>
+  <button class="trend-card" data-trend="Emotional storytelling"><div class="trend-art art6">♡</div><b>Emotional story</b><small>Warm narrative style</small></button>
+ </div><p class="muted-note">These are style templates, not a live feed of current social-media trends.</p>
+</section>
+<section class="page" id="page-lic">
+ <div class="page-title"><div class="eyebrow">BUSINESS VIDEO WORKFLOW</div><h1>LIC Business <em>Studio</em></h1><p>Plan professional insurance-awareness and educational videos in Telugu or English.</p></div>
+ <div class="lic-banner"><div><span class="gold-text">PROFESSIONAL STORYTELLING</span><h2>Build trust through<br>clear communication.</h2><p>Create a script and scene-by-scene storyboard for review.</p></div><div class="lic-emblem">✦<small>VIDEO<br>STUDIO</small></div></div>
+ <div class="builder-grid lic-grid"><div class="panel"><h3>01 · Video brief</h3><div class="field"><label>Video category</label><select id="licCategory"><option>Life insurance awareness</option><option>Agent introduction</option><option>Family protection education</option><option>Retirement planning education</option><option>Child future planning education</option><option>Customer awareness</option><option>Policy explainer</option><option>Professional promotional video</option></select></div><div class="field"><label>Video topic</label><input id="licTopic" placeholder="Example: Why life insurance matters for families"></div><div class="field"><label>Language</label><select id="licLang"><option>Telugu</option><option>English</option><option>Telugu + English</option></select></div><div class="field"><label>Target duration</label><select id="licDuration"><option>60–90 seconds</option><option>2–3 minutes</option><option>5–7 minutes</option></select></div><div class="field"><label>Key points / approved source information</label><textarea id="licFacts" placeholder="Add verified facts, approved policy details or your own message. Avoid unverified benefit claims."></textarea></div></div>
+ <div class="panel"><h3>02 · Brand assets (optional)</h3><label class="upload compact" for="agentPhoto"><input type="file" id="agentPhoto" accept="image/png,image/jpeg,image/webp"><span class="upload-symbol">＋</span><b>Upload agent photo</b><small>Use a photo with permission</small><img id="agentPreview" alt="Agent preview"></label><label class="upload compact" for="brandFile"><input type="file" id="brandFile" accept="image/png,image/jpeg,image/webp"><span class="upload-symbol">＋</span><b>Upload approved logo</b><small>Use authorized brand assets</small><img id="brandPreview" alt="Logo preview"></label><div class="field"><label>Call to action (optional)</label><input id="licCTA" placeholder="Contact details or next step"></div><button class="primary full" id="licGenerate">Create script & storyboard →</button></div></div>
+ <div class="panel result hidden" id="licResult"><div class="result-head"><div><span class="eyebrow">YOUR DRAFT</span><h3 id="licResultTitle">Video script</h3></div><button class="secondary" id="copyScript">Copy text</button></div><div id="licScript" class="script-output"></div><span class="demo-label">AI connection not configured · Draft generated locally for demonstration</span><p class="disclaimer">Review all insurance statements against current authorized LIC materials before publishing. This is an independent creation tool and is not an official LIC website.</p></div>
+</section>
+<section class="page" id="page-script">
+ <div class="page-title"><div class="eyebrow">WRITING ASSISTANT</div><h1>AI Script <em>Writer</em></h1><p>Draft a structured narration and scene plan.</p></div>
+ <div class="panel narrow"><div class="field"><label>Topic</label><input id="scriptTopic" placeholder="What is your video about?"></div><div class="two-fields"><div class="field"><label>Language</label><select id="scriptLang"><option>Telugu</option><option>English</option><option>Telugu + English</option></select></div><div class="field"><label>Tone</label><select id="scriptTone"><option>Warm and informative</option><option>Professional</option><option>Emotional</option><option>Energetic</option></select></div></div><button class="primary" id="scriptGenerate">Draft an outline →</button><div class="result hidden" id="scriptResult"></div></div>
+</section>
+<section class="page" id="page-voice">
+ <div class="page-title"><div class="eyebrow">AUDIO WORKSPACE</div><h1>Voice <em>Studio</em></h1><p>Prepare narration text for a Telugu or English voiceover provider.</p></div>
+ <div class="panel narrow"><div class="field"><label>Voiceover text</label><textarea id="voiceText" class="big-area" placeholder="Paste your approved narration here..."></textarea></div><div class="two-fields"><div class="field"><label>Language</label><select><option>Telugu</option><option>English</option></select></div><div class="field"><label>Voice style</label><select><option>Warm and clear</option><option>Professional</option><option>Friendly</option></select></div></div><button class="primary" id="voicePreview">Preview browser speech</button><p class="muted-note">Uses your device's available speech voices. Telugu voice availability depends on Android/browser settings.</p></div>
+</section>
+<section class="page" id="page-library">
+ <div class="page-title"><div class="eyebrow">YOUR WORKSPACE</div><h1>My <em>Creations</em></h1><p>Your locally saved demo drafts appear here.</p></div><div class="panel empty-state"><div>▤</div><h3>No creations yet</h3><p>Prepare a prompt or LIC storyboard to start your library.</p><button class="primary" data-go="lic">Open LIC Studio</button></div>
+</section>
+</div>
+</main>
+</div>
+<div class="toast" id="toast"></div>
+<script src="app.js"></script>
+</body></html>
